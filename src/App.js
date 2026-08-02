@@ -1,10 +1,27 @@
 import logo from "./logo.svg";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState(() => {
+    const savedTodos = localStorage.getItem("TODOS_DATA");
+
+    if (savedTodos) {
+      try {
+        return JSON.parse(savedTodos);
+      } catch (e) {
+        console.error("Failed to parse todos from localStorage", e);
+        return [];
+      }
+    }
+    return [];
+  });
+
   const [newTodo, setNewTodo] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("TODOS_DATA", JSON.stringify(todos));
+  }, [todos]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -19,6 +36,8 @@ function App() {
 
     if (isDuplicate) {
       alert("Task already exists!");
+      setNewTodo("");
+      return;
     }
 
     setTodos([
@@ -106,91 +125,86 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} width={64} className="App-logo " alt="logo" />
+        <img src={logo} width={100} className="App-logo " alt="logo" />
         <h1>React Todo App</h1>
 
-        <div>
-          <form onSubmit={handleSubmit}>
-            <input
-              id="new-todo"
-              type="text"
-              value={newTodo}
-              onChange={(e) => setNewTodo(e.target.value)}
-              placeholder="Add a new Task"
-            />
-            <button
-              type="submit"
-              // onClick={addTodo}
-            >
-              Add
-            </button>
-          </form>
+        <form onSubmit={handleSubmit}>
+          <input
+            id="new-todo"
+            type="text"
+            value={newTodo}
+            onChange={(e) => setNewTodo(e.target.value)}
+            placeholder="Add a new Task"
+          />
+          <button
+            type="submit"
+            // onClick={addTodo}
+          >
+            Add
+          </button>
+        </form>
 
-          <div>
-            <h2>My Todo List</h2>
-            <div style={{ marginBottom: "15px", fontSize: "16px" }}>
-              <p style={{ margin: "5px 0" }}>Total Tasks: {totalTasks}</p>
-              <p style={{ margin: "5px 0" }}>
-                Total Completed: {totalCompleted}
-              </p>
-            </div>
-            <div className="flex justify-content">
-              <ul>
-                {todos.map((todo) => {
-                  const isChanged = todo.editText !== todo.text;
-                  return (
-                    <li key={todo.id}>
-                      {todo.isEditing ? (
-                        <input
-                          type="text"
-                          value={todo.editText}
-                          onChange={(e) =>
-                            handleEditTextChange(todo.id, e.target.value)
-                          }
-                          style={{
-                            flexGrow: 1,
-                            fontSize: "16px",
-                            padding: "4x",
-                          }}
-                        />
-                      ) : (
-                        <span
-                          onClick={() => toggleTodo(todo.id)}
-                          style={{ cursor: "pointer", flexGrow: 1 }}
-                          className={todo.completed ? "completed" : ""}
-                        >
-                          • {todo.text}
-                        </span>
-                      )}
-                      {todo.isEditing ? (
-                        isChanged ? (
-                          <button onClick={() => handleSaveEdit(todo.id)}>
-                            Save
-                          </button>
-                        ) : (
-                          <button onClick={() => handleEditClick(todo.id)}>
-                            Cancel
-                          </button>
-                        )
-                      ) : (
-                        <button onClick={() => handleEditClick(todo.id)}>
-                          Edit
-                        </button>
-                      )}
-                      <button
-                        onClick={
-                          // alert("Are you sure want to delete?")
-                          () => deleteTodo(todo.id)
-                        }
-                      >
-                        Delete
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+        <div>
+          <h2>My Todo List</h2>
+          <div style={{ marginBottom: "15px", fontSize: "16px" }}>
+            <p style={{ margin: "5px 0" }}>Total Tasks: {totalTasks}</p>
+            <p style={{ margin: "5px 0" }}>Total Completed: {totalCompleted}</p>
           </div>
+
+          <ul>
+            {todos.map((todo) => {
+              const isChanged = todo.editText !== todo.text;
+              return (
+                <li key={todo.id}>
+                  {todo.isEditing ? (
+                    <input
+                      type="text"
+                      value={todo.editText}
+                      onChange={(e) =>
+                        handleEditTextChange(todo.id, e.target.value)
+                      }
+                      style={{
+                        flexGrow: 1,
+                        fontSize: "16px",
+                        padding: "4x",
+                      }}
+                    />
+                  ) : (
+                    <span
+                      onClick={() => toggleTodo(todo.id)}
+                      style={{ cursor: "pointer", flexGrow: 1 }}
+                      className={todo.completed ? "completed" : ""}
+                    >
+                      • {todo.text}
+                    </span>
+                  )}
+                  {todo.isEditing ? (
+                    isChanged ? (
+                      <button onClick={() => handleSaveEdit(todo.id)}>
+                        Save
+                      </button>
+                    ) : (
+                      <button onClick={() => handleEditClick(todo.id)}>
+                        Cancel
+                      </button>
+                    )
+                  ) : (
+                    <button onClick={() => handleEditClick(todo.id)}>
+                      Edit
+                    </button>
+                  )}
+                  <button
+                    onClick={
+                      // alert("Are you sure want to delete?")
+                      () => deleteTodo(todo.id)
+                    }
+                  >
+                    Delete
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </header>
     </div>
