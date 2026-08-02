@@ -1,3 +1,131 @@
+# React Todo App
+
+# React Screening Test
+
+## Submission Instructions
+
+1. Build the application using **React**.
+2. You may use **Vite** or **Create React App**.
+3. Submit your project as either:
+   - a **ZIP** file, or
+   - a **GitHub repository**.
+
+4. Send your submission to **[vincent@code.id](mailto:vincent@code.id)**.
+5. Please complete this test independently. Do **not** copy code from the internet or use AI-generated solutions. The purpose of this test is to evaluate your understanding of React fundamentals.
+
+---
+
+# Task: Build a Simple Todo App
+
+Create a simple **Todo Application** using React.
+
+Your application must allow users to:
+
+- Add a new task
+- Display all tasks
+- Mark a task as completed
+- Delete a task
+
+---
+
+## Requirements
+
+### 1. Add a Todo
+
+Users should be able to type a task into an input field and click the **Add** button.
+
+**Example**
+
+```text
+Input:
+Learn React
+
+Output:
+• Learn React
+```
+
+---
+
+### 2. Display the Todo List
+
+Display all tasks that have been added.
+
+**Example**
+
+```text
+• Learn React
+• Exercise
+• Read a Book
+```
+
+---
+
+### 3. Toggle Todo Completion
+
+When a user clicks on a task, its completion status should toggle between:
+
+- Completed
+- Not Completed
+
+Completed tasks should be visually distinguished by using a **line-through** style.
+
+**Example**
+
+```text
+✔ Learn React
+Exercise
+Read a Book
+```
+
+---
+
+### 4. Delete a Todo
+
+Each todo item should include a **Delete** button.
+
+When clicked, the selected task should be removed from the list.
+
+---
+
+## Technical Requirements
+
+Your solution must:
+
+- Use **React Functional Components**
+- Use the **useState** hook
+- Keep the implementation inside a single component (`App.jsx`)
+- Do **not** use Redux, Context API, Zustand, or any other external state management library
+
+---
+
+## Bonus (Optional)
+
+If you finish early, you may implement one or more of the following features:
+
+- Edit an existing todo
+- Display the total number of tasks
+- Display the total number of completed tasks
+- Allow users to press **Enter** to add a task
+- Prevent duplicate tasks
+- Save todos using **Local Storage**
+- Add simple styling with **CSS** or **Tailwind CSS**
+
+---
+
+## Evaluation Criteria
+
+Your submission will be evaluated based on:
+
+- React Fundamentals
+- Code Quality and Readability
+- Component Structure
+- State Management
+- Event Handling
+- Problem-Solving Skills
+- Clean Code Practices
+
+Good luck, and have fun coding!
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
